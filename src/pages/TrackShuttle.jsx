@@ -8,7 +8,7 @@ import {
   ArrowLeft,
   MapPin,
   Radio,
-} from 'lucide-react';
+} from "lucide-react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import axios from "axios";
@@ -48,17 +48,32 @@ export function TrackShuttle() {
         res.data && res.data.latitude && res.data.longitude
           ? res.data
           : {
-              latitude: location_data.latitude,
-              longitude: location_data.longitude,
+              latitude: location_data?.latitude || 6.9271,
+              longitude: location_data?.longitude || 79.8612,
               lastUpdated: new Date().toLocaleTimeString(),
               status: "On Time",
               nextStop: "Warakapola",
               distanceToDestination: "58 km",
+              tripStartTime: "08:00 AM",
+              arrivalTime: "11:30 AM",
+              eta: "2 hrs 15 mins",
             };
 
       setShuttleLocation(data);
     } catch (error) {
       console.error("Error fetching shuttle location:", error);
+      // Mock data when API fails or no data yet
+      setShuttleLocation({
+        latitude: 6.9271, // Colombo default
+        longitude: 79.8612,
+        lastUpdated: new Date().toLocaleTimeString(),
+        status: "In Transit (Mock)",
+        nextStop: "Kurunegala",
+        distanceToDestination: "45 km",
+        tripStartTime: "07:30 AM",
+        arrivalTime: "09:45 AM",
+        eta: "1 hr 30 mins",
+      });
     } finally {
       setLoading(false);
     }
@@ -68,7 +83,10 @@ export function TrackShuttle() {
   useEffect(() => {
     if (!selectedShuttle) return;
     fetchShuttleLocation(selectedShuttle.id);
-    const interval = setInterval(() => fetchShuttleLocation(selectedShuttle.id), 30000);
+    const interval = setInterval(
+      () => fetchShuttleLocation(selectedShuttle.id),
+      30000,
+    );
     return () => clearInterval(interval);
   }, [selectedShuttle]);
 
@@ -76,7 +94,7 @@ export function TrackShuttle() {
     const found = shuttles.find(
       (b) =>
         b.id.toString().includes(searchQuery) ||
-        b.name.toLowerCase().includes(searchQuery.toLowerCase())
+        b.name.toLowerCase().includes(searchQuery.toLowerCase()),
     );
     if (found) setSelectedShuttle(found);
   };
@@ -162,7 +180,9 @@ export function TrackShuttle() {
                           <h3 className="text-base font-bold text-slate-900">
                             {shuttle.name}
                           </h3>
-                          <p className="text-xs text-slate-400">Shuttle #{shuttle.id}</p>
+                          <p className="text-xs text-slate-400">
+                            Shuttle #{shuttle.id}
+                          </p>
                         </div>
                       </div>
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full text-xs font-semibold border border-emerald-200">
@@ -214,7 +234,8 @@ export function TrackShuttle() {
                         {selectedShuttle.name} (Shuttle #{selectedShuttle.id})
                       </h2>
                       <p className="text-indigo-200 text-sm">
-                        {selectedShuttle.route.from} → {selectedShuttle.route.to}
+                        {selectedShuttle.route.from} →{" "}
+                        {selectedShuttle.route.to}
                       </p>
                     </div>
                   </div>
@@ -232,73 +253,94 @@ export function TrackShuttle() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Map */}
                   <div className="h-[400px] w-full rounded-2xl overflow-hidden border border-slate-100">
-                    {shuttleLocation &&
-                    shuttleLocation.latitude &&
-                    shuttleLocation.longitude ? (
-                      <MapContainer
-                        center={[
-                          Number(shuttleLocation.latitude),
-                          Number(shuttleLocation.longitude),
+                    <MapContainer
+                      center={[
+                        Number(shuttleLocation?.latitude || 6.9271),
+                        Number(shuttleLocation?.longitude || 79.8612),
+                      ]}
+                      zoom={13}
+                      style={{ height: "100%", width: "100%" }}
+                    >
+                      <TileLayer
+                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                        attribution="&copy; OpenStreetMap contributors"
+                      />
+                      <Marker
+                        position={[
+                          Number(shuttleLocation?.latitude || 6.9271),
+                          Number(shuttleLocation?.longitude || 79.8612),
                         ]}
-                        zoom={13}
-                        style={{ height: "100%", width: "100%" }}
                       >
-                        <TileLayer
-                          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                          attribution="&copy; OpenStreetMap contributors"
-                        />
-                        <Marker
-                          position={[
-                            Number(shuttleLocation.latitude),
-                            Number(shuttleLocation.longitude),
-                          ]}
-                        >
-                          <Popup>
-                            <strong>{selectedShuttle.name}</strong>
-                            <br />
-                            {shuttleLocation.status}
-                            <br />
-                            Next stop: {shuttleLocation.nextStop}
-                          </Popup>
-                        </Marker>
-                      </MapContainer>
-                    ) : (
-                      <div className="flex flex-col items-center justify-center h-full bg-slate-50 text-slate-500 gap-3">
-                        <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center">
-                          <MapIcon size={22} className="text-slate-400" />
-                        </div>
-                        <p className="text-sm">
-                          {loading
-                            ? "Fetching location..."
-                            : "No location data yet."}
-                        </p>
-                      </div>
-                    )}
+                        <Popup>
+                          <strong>{selectedShuttle.name}</strong>
+                          <br />
+                          {shuttleLocation?.status || "Location resolving..."}
+                          <br />
+                          Next stop: {shuttleLocation?.nextStop || "N/A"}
+                        </Popup>
+                      </Marker>
+                    </MapContainer>
                   </div>
 
                   {/* Info */}
-                  {shuttleLocation && (
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-lg mb-4">
-                        Current Status
-                      </h3>
-                      <div className="space-y-4">
-                        {[
-                          { label: "Last Updated", value: shuttleLocation.lastUpdated },
-                          { label: "Status", value: shuttleLocation.status, highlight: true },
-                          { label: "Next Stop", value: shuttleLocation.nextStop },
-                          { label: "Distance", value: shuttleLocation.distanceToDestination },
-                        ].map((item) => (
-                          <div key={item.label} className="flex items-center justify-between py-3 border-b border-slate-100 last:border-0">
-                            <span className="text-sm text-slate-500">{item.label}</span>
-                            <span className={`text-sm font-semibold ${item.highlight ? "text-emerald-600" : "text-slate-800"}`}>
-                              {item.value}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 text-lg mb-4">
+                      Current Status
+                    </h3>
+                    <div className="space-y-4">
+                      {[
+                        {
+                          label: "Last Updated",
+                          value: shuttleLocation?.lastUpdated || "Fetching...",
+                        },
+                        {
+                          label: "Status",
+                          value: shuttleLocation?.status || "Pending",
+                          highlight: true,
+                        },
+                        {
+                          label: "Next Stop",
+                          value: shuttleLocation?.nextStop || "Pending",
+                        },
+                        {
+                          label: "Distance",
+                          value:
+                            shuttleLocation?.distanceToDestination ||
+                            "Calculating...",
+                        },
+                        {
+                          label: "Trip Start Time",
+                          value:
+                            shuttleLocation?.tripStartTime ||
+                            selectedShuttle.departureTime,
+                        },
+                        {
+                          label: "Arrival Time",
+                          value:
+                            shuttleLocation?.arrivalTime ||
+                            selectedShuttle.arrivalTime,
+                        },
+                        {
+                          label: "ETA to Destination",
+                          value: shuttleLocation?.eta || "Calculating...",
+                        },
+                      ].map((item) => (
+                        <div
+                          key={item.label}
+                          className="flex items-center justify-between py-3 border-b border-slate-100 last:border-0"
+                        >
+                          <span className="text-sm text-slate-500">
+                            {item.label}
+                          </span>
+                          <span
+                            className={`text-sm font-semibold ${item.highlight ? "text-emerald-600" : "text-slate-800"}`}
+                          >
+                            {item.value}
+                          </span>
+                        </div>
+                      ))}
                     </div>
-                  )}
+                  </div>
                 </div>
 
                 {/* Info Banner */}
