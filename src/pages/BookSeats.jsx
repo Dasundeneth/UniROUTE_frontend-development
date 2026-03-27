@@ -137,28 +137,21 @@ export function BookSeats() {
   }
 
   return (
-    <div className="min-h-screen pt-20">
-      {/* Hero Banner */}
-      <div className="bg-gradient-to-r from-indigo-700 via-indigo-800 to-purple-800 py-14 lg:py-20 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl" />
-        </div>
-        <div className="container mx-auto px-4 lg:px-8 relative z-10 text-center">
-          <h1 className="text-3xl lg:text-5xl font-bold text-white mb-3 animate-fade-in-up">
-            Book Your Shuttle Seats
-          </h1>
-          <p className="text-indigo-200/80 text-lg max-w-xl mx-auto animate-fade-in-up delay-100">
-            Find available shuttles and reserve your seats in seconds
+    <div className="min-h-screen">
+      <div className="ui-hero">
+        <div className="ui-container ui-hero-inner">
+          <h1 className="ui-hero-title text-3xl sm:text-4xl lg:text-6xl ui-animate-in">Book Seats</h1>
+          <p className="ui-hero-subtitle mx-auto ui-animate-in delay-100">
+            Find available shuttles and reserve seats in seconds.
           </p>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 lg:px-8 -mt-8 relative z-10">
+      <div className="ui-container -mt-10 relative z-10">
         {/* Welcome Badge */}
         {(user || localStorage.getItem("userInfo")) && (
-          <div className="max-w-4xl mx-auto mb-4 animate-fade-in-up delay-100">
-            <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200/60 text-emerald-700 px-4 py-3 rounded-xl text-sm">
+          <div className="max-w-4xl mx-auto mb-6 sm:mb-8 ui-animate-in delay-100">
+            <div className="ui-badge">
               <CheckCircle size={16} className="text-emerald-500 flex-shrink-0" />
               Welcome, {user?.firstName || user?.name || user?.email || JSON.parse(localStorage.getItem("userInfo") || "{}").firstName || "User"}! You can now book your seats.
             </div>
@@ -166,15 +159,15 @@ export function BookSeats() {
         )}
 
         {/* Search Form */}
-        <div className="max-w-4xl mx-auto mb-10 animate-fade-in-up delay-200">
-          <div className="glass-card rounded-2xl p-6 lg:p-8 shadow-xl">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+        <div className="max-w-4xl mx-auto mb-10 sm:mb-14 ui-animate-in delay-200">
+          <div className="ui-card ui-card-pad">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">From</label>
+                <label className="ui-label">From</label>
                 <select
                   value={fromLocation}
                   onChange={(e) => setFromLocation(e.target.value)}
-                  className="w-full p-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 text-sm"
+                  className="ui-field"
                 >
                   <option value="">Select departure</option>
                   {locations.map((loc) => (
@@ -183,11 +176,11 @@ export function BookSeats() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">To</label>
+                <label className="ui-label">To</label>
                 <select
                   value={toLocation}
                   onChange={(e) => setToLocation(e.target.value)}
-                  className="w-full p-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 text-sm"
+                  className="ui-field"
                 >
                   <option value="">Select arrival</option>
                   {locations.map((loc) => (
@@ -196,19 +189,19 @@ export function BookSeats() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">Date</label>
+                <label className="ui-label">Date</label>
                 <input
                   type="date"
                   min={today}
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full p-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 text-sm"
+                  className="ui-field"
                 />
               </div>
               <div className="flex items-end">
                 <button
                   onClick={handleSearch}
-                  className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold hover:shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
+                  className="ui-btn ui-btn--primary w-full"
                 >
                   <SearchIcon size={18} />
                   Search
@@ -220,31 +213,31 @@ export function BookSeats() {
 
         {/* Search Results */}
         {hasSearched && (
-          <div className="max-w-4xl mx-auto pb-16 animate-fade-in-up">
-            <h2 className="text-xl font-bold text-slate-800 mb-6">
+          <div className="max-w-4xl mx-auto pb-16 ui-animate-in">
+            <h2 className="ui-title text-lg sm:text-xl font-extrabold text-slate-900 mb-6">
               {searchResults.length > 0
                 ? `Available Shuttles from ${fromLocation} to ${toLocation}`
                 : `No shuttles found for ${fromLocation} to ${toLocation}`}
             </h2>
 
             {searchResults.length > 0 ? (
-              <div className="space-y-4">
+              <div className="space-y-4 sm:space-y-5">
                 {searchResults.map((route, index) => (
                   <div
                     key={route._id || route.routeId}
-                    className="bg-white rounded-2xl border border-slate-100 p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 card-hover-glow animate-fade-in-up"
+                    className="ui-card ui-card--flat ui-card-pad flex flex-col md:flex-row justify-between items-start md:items-center gap-4 sm:gap-5 ui-animate-in">
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
                     <div className="flex-1">
-                      <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-2">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-                          <ShuttleIcon size={16} className="text-white" />
+                      <h3 className="ui-title text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2 mb-2">
+                        <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+                          <ShuttleIcon size={14} className="text-white" />
                         </div>
                         {route.from}
-                        <ArrowRight size={16} className="text-indigo-400" />
+                        <ArrowRight size={14} className="text-indigo-400 flex-shrink-0" />
                         {route.to}
                       </h3>
-                      <div className="flex flex-wrap gap-3 text-sm text-slate-500 mb-3">
+                      <div className="flex flex-wrap gap-3 text-xs sm:text-sm text-slate-600 mb-3">
                         <span className="flex items-center gap-1">
                           <MapPinIcon size={13} /> {route.distance} km
                         </span>
@@ -259,7 +252,7 @@ export function BookSeats() {
                     </div>
                     <button
                       onClick={() => handleSelectShuttle(route)}
-                      className="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
+                      className="ui-btn ui-btn--primary whitespace-nowrap"
                     >
                       Select Seats
                       <ArrowRight size={16} />
@@ -268,11 +261,11 @@ export function BookSeats() {
                 ))}
               </div>
             ) : (
-              <div className="glass-card rounded-2xl p-12 text-center">
+              <div className="ui-card ui-card-pad text-center">
                 <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4">
                   <ShuttleIcon size={28} className="text-slate-400" />
                 </div>
-                <p className="text-slate-500">
+                <p className="text-slate-700">
                   No shuttles available. Please try a different route or date.
                 </p>
               </div>

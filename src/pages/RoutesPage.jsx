@@ -43,35 +43,26 @@ export function RoutesPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Banner */}
-      <div className="bg-gradient-to-r from-indigo-700 via-indigo-800 to-purple-800 pt-32 lg:pt-40 pb-16 lg:pb-24 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl" />
-        </div>
-        <div className="container mx-auto px-4 lg:px-8 relative z-10 text-center">
-          <h1 className="text-3xl lg:text-5xl font-black text-white mb-4 tracking-tight animate-fade-in-up">
-            Shuttle Routes
-          </h1>
-          <p className="text-indigo-200/90 text-lg max-w-xl mx-auto animate-fade-in-up delay-100">
-            Explore all available shuttle routes across Sri Lanka
+      <div className="ui-hero">
+        <div className="ui-container ui-hero-inner">
+          <h1 className="ui-hero-title text-3xl sm:text-4xl lg:text-6xl ui-animate-in">Shuttle Routes</h1>
+          <p className="ui-hero-subtitle mx-auto ui-animate-in delay-100">
+            Explore available shuttle routes across Sri Lanka.
           </p>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 lg:px-8 -mt-12 relative z-20">
+      <div className="ui-container -mt-10 relative z-20">
         {/* Search Form */}
-        <div className="max-w-4xl mx-auto mb-12 animate-fade-in-up delay-200">
-          <div className="glass-card rounded-2xl p-6 lg:p-8 shadow-xl">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="max-w-4xl mx-auto mb-10 sm:mb-12 ui-animate-in delay-200">
+          <div className="ui-card ui-card-pad">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  From
-                </label>
+                <label className="ui-label">From</label>
                 <select
                   value={fromLocation}
                   onChange={(e) => setFromLocation(e.target.value)}
-                  className="w-full p-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 text-sm"
+                  className="ui-field"
                 >
                   <option value="">All departure locations</option>
                   {locations.map((loc) => (
@@ -81,11 +72,11 @@ export function RoutesPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">To</label>
+                <label className="ui-label">To</label>
                 <select
                   value={toLocation}
                   onChange={(e) => setToLocation(e.target.value)}
-                  className="w-full p-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 text-sm"
+                  className="ui-field"
                 >
                   <option value="">All arrival locations</option>
                   {locations.map((loc) => (
@@ -97,7 +88,7 @@ export function RoutesPage() {
               <div className="flex items-end">
                 <button
                   onClick={handleSearch}
-                  className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold hover:shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
+                  className="ui-btn ui-btn--primary w-full"
                 >
                   <SearchIcon size={18} />
                   Search Routes
@@ -109,7 +100,7 @@ export function RoutesPage() {
 
         {/* Routes List */}
         <div className="max-w-5xl mx-auto pb-16">
-          <h2 className="text-xl font-bold text-slate-800 mb-6 animate-fade-in">
+          <h2 className="ui-title text-xl font-extrabold text-slate-900 mb-6">
             {filteredRoutes.length > 0
               ? `${filteredRoutes.length} Routes Found`
               : "No Routes Found"}
@@ -119,7 +110,7 @@ export function RoutesPage() {
             {filteredRoutes.map((route, index) => (
               <div
                 key={route._id}
-                className="group relative rounded-2xl overflow-hidden card-hover animate-fade-in-up"
+                className="group relative rounded-[22px] overflow-hidden ui-animate-in"
                 style={{ animationDelay: `${index * 80}ms` }}
               >
                 {/* Background Image */}
@@ -129,7 +120,7 @@ export function RoutesPage() {
                     alt={`${route.from} to ${route.to}`}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/25" />
                 </div>
 
                 {/* Card Content */}
@@ -170,7 +161,7 @@ export function RoutesPage() {
                     </div>
                     <Link
                       to={`/book-seats?from=${route.from}&to=${route.to}`}
-                      className="px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-indigo-500/30 hover:-translate-y-0.5 transition-all duration-300"
+                      className="ui-btn ui-btn--primary"
                     >
                       View Shuttles
                     </Link>
@@ -181,12 +172,12 @@ export function RoutesPage() {
           </div>
 
           {filteredRoutes.length === 0 && (
-            <div className="glass-card rounded-2xl p-12 text-center animate-fade-in-up">
+            <div className="ui-card ui-card-pad text-center ui-animate-in">
               <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4">
                 <MapIcon size={28} className="text-slate-400" />
               </div>
-              <h3 className="text-lg font-bold text-slate-800 mb-2">No Routes Found</h3>
-              <p className="text-slate-500 text-sm">
+              <h3 className="ui-title text-lg font-extrabold text-slate-900 mb-2">No Routes Found</h3>
+              <p className="text-slate-600 text-sm">
                 Try changing your search criteria or check back later for new routes.
               </p>
             </div>

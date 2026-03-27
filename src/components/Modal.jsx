@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { AlertCircle, AlertTriangle, CheckCircle, Info, X } from 'lucide-react';
 import { useEffect } from "react";
 
 const Modal = ({
@@ -49,21 +49,21 @@ const Modal = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55"
       onClick={handleBackdropClick}
     >
       <div
-        className={`bg-white rounded-lg shadow-xl w-full ${getSizeClasses()} transform transition-all duration-300 ease-out`}
+        className={`ui-card ui-card--flat w-full ${getSizeClasses()} transform transition-all duration-200 ease-out`}
       >
         {(title || showCloseButton) && (
-          <div className="flex items-center justify-between p-6 border-b border-gray-200">
+          <div className="flex items-center justify-between px-6 py-5 border-b border-black/10 gap-4">
             {title && (
-              <h2 className="text-xl font-semibold text-gray-800">{title}</h2>
+              <h2 className="ui-title text-lg font-semibold text-slate-900 flex-1">{title}</h2>
             )}
             {showCloseButton && (
               <button
                 onClick={onClose}
-                className="p-1 rounded-full hover:bg-gray-100 transition-colors duration-200"
+                className="p-2 rounded-full hover:bg-black/5 transition-colors duration-200 flex-shrink-0"
               >
                 <X className="w-5 h-5 text-gray-500" />
               </button>
@@ -71,7 +71,7 @@ const Modal = ({
           </div>
         )}
 
-        <div className="p-6">{children}</div>
+        <div className="p-5 sm:p-6">{children}</div>
       </div>
     </div>
   );
@@ -90,9 +90,9 @@ const ConfirmationModal = ({
 }) => {
   const getConfirmButtonStyles = () => {
     const colors = {
-      blue: "bg-blue-600 hover:bg-blue-700 text-white",
-      red: "bg-red-600 hover:bg-red-700 text-white",
-      green: "bg-green-600 hover:bg-green-700 text-white",
+      blue: "ui-btn ui-btn--primary",
+      red: "ui-btn ui-btn--primary",
+      green: "ui-btn ui-btn--primary",
     };
     return colors[confirmButtonColor] || colors.blue;
   };
@@ -107,20 +107,20 @@ const ConfirmationModal = ({
       closeOnEscape={!isLoading}
     >
       <div className="space-y-4">
-        <p className="text-gray-600">{message}</p>
+        <p className="text-slate-600">{message}</p>
 
-        <div className="flex space-x-3 pt-4">
+        <div className="flex gap-3 pt-4">
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="flex-1 px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition duration-200"
+            className="ui-btn ui-btn--soft flex-1"
           >
             {cancelText}
           </button>
           <button
             onClick={onConfirm}
             disabled={isLoading}
-            className={`flex-1 px-4 py-2 rounded-md disabled:opacity-50 disabled:cursor-not-allowed transition duration-200 ${getConfirmButtonStyles()}`}
+            className={`flex-1 ${getConfirmButtonStyles()}`}
           >
             {isLoading ? "Processing..." : confirmText}
           </button>
@@ -175,11 +175,11 @@ const AlertModal = ({
     <Modal isOpen={isOpen} onClose={onClose} title={title} size="sm">
       <div className="text-center space-y-4">
         {getIcon()}
-        <p className="text-gray-600">{message}</p>
+        <p className="text-slate-600">{message}</p>
 
         <button
           onClick={onClose}
-          className="w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200"
+          className="ui-btn ui-btn--primary w-full"
         >
           {buttonText}
         </button>
