@@ -96,35 +96,27 @@ export function SeatSelection() {
   const pricePerSeat = route.price || 500;
 
   return (
-    <div className="min-h-screen">
-      <div className="ui-hero">
-        <div className="ui-container ui-hero-inner">
-          <h1 className="ui-hero-title text-3xl sm:text-4xl lg:text-6xl ui-animate-in">Select Seats</h1>
-          <p className="ui-hero-subtitle mx-auto ui-animate-in delay-100">
-            Choose your seats and enter passenger details.
-          </p>
-        </div>
-      </div>
-
-      <div className="ui-container -mt-10 relative z-10 pb-16">
+    <div className="min-h-screen pt-20">
+      <div className="container mx-auto px-4 lg:px-8 py-8">
+      <h1 className="text-3xl font-bold mb-8 text-center">Select Your Seats</h1>
 
       {/* Route Details */}
-      <div className="ui-card ui-card--flat ui-card-pad mb-8 ui-animate-in">
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-8">
         <div className="flex justify-between items-center">
           <div>
-            <h2 className="ui-title text-xl font-extrabold flex items-center text-slate-900">
+            <h2 className="text-xl font-bold flex items-center">
               <ShuttleIcon size={20} className="mr-2 text-indigo-600" />
               {route.from} → {route.to}
             </h2>
-            <p className="text-slate-700 mt-2">
+            <p className="text-gray-700 mt-2">
               Distance: {route.distance} km | Duration: {route.duration} hrs
             </p>
-            <p className="text-slate-700 mt-1">
+            <p className="text-gray-700 mt-1">
               Price per seat: Rs. {pricePerSeat.toLocaleString()}
             </p>
           </div>
           <div>
-            <p className="text-slate-700">
+            <p className="text-gray-700">
               <span className="font-medium">Date:</span> {travelDate}
             </p>
           </div>
@@ -132,41 +124,41 @@ export function SeatSelection() {
       </div>
 
       {/* Seat Layout & Booking Summary */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Seats */}
-        <div className="lg:col-span-2 ui-card ui-card--flat ui-card-pad ui-animate-in delay-100">
-          <h2 className="ui-title text-lg sm:text-xl font-extrabold mb-6 text-slate-900">Shuttle Seat Layout</h2>
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
+          <h2 className="text-xl font-semibold mb-6 text-slate-900">Shuttle Seat Layout</h2>
 
-          <div className="flex gap-6 sm:gap-8 mb-8">
-            <div className="flex items-center gap-3">
-              <div className="w-6 h-6 bg-gray-200 rounded"></div> Available
+          <div className="flex space-x-6 mb-6">
+            <div className="flex items-center">
+              <div className="w-6 h-6 bg-gray-200 rounded mr-2"></div> Available
             </div>
-            <div className="flex items-center gap-3">
-              <div className="w-6 h-6 bg-blue-500 rounded"></div> Selected
+            <div className="flex items-center">
+              <div className="w-6 h-6 bg-blue-500 rounded mr-2"></div> Selected
             </div>
           </div>
 
           {/* Driver Cabin */}
-          <div className="flex justify-center mb-10">
-            <div className="w-20 h-12 bg-gray-300 rounded-lg flex items-center justify-center text-xs sm:text-sm font-medium">
+          <div className="flex justify-center mb-8">
+            <div className="w-20 h-12 bg-gray-300 rounded-lg flex items-center justify-center text-sm">
               Driver
             </div>
           </div>
 
           {/* Seats */}
-          <div className="space-y-2.5 mb-8">
+          <div className="space-y-2">
             {seatLayout.map((row, rowIndex) => (
-              <div key={rowIndex} className="flex justify-center gap-2.5">
+              <div key={rowIndex} className="flex justify-center space-x-2">
                 {row.map((seat, seatIndex) =>
                   seat === null ? (
                     <div
                       key={`aisle-${rowIndex}-${seatIndex}`}
-                      className="w-8"
+                      className="w-6"
                     />
                   ) : (
                     <button
                       key={seat.id}
-                      className={`w-10 h-10 rounded-[14px] flex items-center justify-center text-xs font-extrabold transition-all duration-200 ${
+                      className={`w-10 h-10 rounded-lg flex items-center justify-center text-sm font-medium transition-all duration-200 ${
                         selectedSeats.some((s) => s.id === seat.id)
                           ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md"
                           : "bg-slate-100 hover:bg-slate-200 text-slate-600"
@@ -180,67 +172,65 @@ export function SeatSelection() {
               </div>
             ))}
           </div>
-          <div className="text-center mt-6 text-xs sm:text-sm text-gray-500">
+          <div className="text-center mt-6 text-sm text-gray-500">
             Front of Shuttle
           </div>
         </div>
 
         {/* Booking Summary */}
-        <div className="ui-card ui-card--flat ui-card-pad sticky top-24 h-fit ui-animate-in delay-200">
-          <h2 className="ui-title text-lg sm:text-xl font-extrabold mb-6 text-slate-900">Booking Summary</h2>
-          <div className="mb-8 space-y-3">
-            <p className="text-sm">
+        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 sticky top-24">
+          <h2 className="text-xl font-semibold mb-4">Booking Summary</h2>
+          <div className="mb-6">
+            <p>
               <b>Selected Seats:</b>{" "}
               {selectedSeats.length
                 ? selectedSeats.map((s) => s.name).join(", ")
                 : "None"}
             </p>
-            <p className="text-sm">
+            <p>
               <b>Price per Seat:</b> Rs. {pricePerSeat.toLocaleString()}
             </p>
-            <p className="text-base font-semibold text-indigo-600">
+            <p>
               <b>Total:</b> Rs.{" "}
               {(selectedSeats.length * pricePerSeat).toLocaleString()}
             </p>
           </div>
 
           {/* Passenger Details */}
-          <div className="mb-8">
-            <h3 className="ui-title font-extrabold mb-4 text-sm text-slate-900">Passenger Details</h3>
-            <div className="space-y-3">
-              <input
-                type="text"
-                name="name"
-                value={passengerDetails.name}
-                onChange={handleInputChange}
-                placeholder="Full Name"
-                className="ui-field"
-              />
-              <input
-                type="email"
-                name="email"
-                value={passengerDetails.email}
-                onChange={handleInputChange}
-                placeholder="Email"
-                className="ui-field"
-              />
-              <input
-                type="tel"
-                name="phone"
-                value={passengerDetails.phone}
-                onChange={handleInputChange}
-                placeholder="Phone"
-                className="ui-field"
-              />
-            </div>
+          <div className="mb-6">
+            <h3 className="font-semibold mb-3">Passenger Details</h3>
+            <input
+              type="text"
+              name="name"
+              value={passengerDetails.name}
+              onChange={handleInputChange}
+              placeholder="Full Name"
+              className="w-full p-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 text-sm mb-3"
+            />
+            <input
+              type="email"
+              name="email"
+              value={passengerDetails.email}
+              onChange={handleInputChange}
+              placeholder="Email"
+              className="w-full p-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 text-sm mb-3"
+            />
+            <input
+              type="tel"
+              name="phone"
+              value={passengerDetails.phone}
+              onChange={handleInputChange}
+              placeholder="Phone"
+              className="w-full p-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 text-sm"
+            />
           </div>
 
           <button
             onClick={handleProceedToPayment}
             disabled={saving || selectedSeats.length === 0}
-            className="ui-btn ui-btn--primary w-full"
+            className="w-full py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold flex justify-center items-center hover:shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-0.5 transition-all duration-300 disabled:bg-gray-300 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none"
           >
-            Proceed to Payment <ChevronRightIcon size={18} className="ml-1.5" />
+            Proceed to Payment <ChevronRightIcon size={18} className="ml-1" />
           </button>
         </div>
       </div>
